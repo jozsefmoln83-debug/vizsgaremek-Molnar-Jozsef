@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop – Regisztráció</title>
+
+    <link rel="stylesheet" href="stilus.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-cart-shopping"></i> TechShop
+        </div>
+        <nav>
+            <a href="#">Főoldal</a>
+            <a href="#">Termékek</a>
+            <a href="#">Akciók</a>
+            <a href="#">Kapcsolat</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-solid fa-user"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="title-section">
+            <h1>Regisztráció</h1>
+            <p>Hozd létre TechShop fiókodat!</p>
+        </div>
+
+        <form action="#" method="post">
+
+            <fieldset>
+                <legend><i class="fa-solid fa-user"></i> Személyes adatok</legend>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="fullname">Teljes név *</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Pl. Kovács Anna" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">E-mail cím *</label>
+                        <input type="email" id="email" name="email" placeholder="pelda@email.hu" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="password">Jelszó *</label>
+                        <input type="password" id="password" name="password" minlength="8" placeholder="••••••••••••" required>
+                        <small>A jelszónak legalább 8 karakterből kell állnia.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="password_confirm">Jelszó újra *</label>
+                        <input type="password" id="password_confirm" name="password_confirm" minlength="8" placeholder="••••••••••••" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="birthdate">Születési dátum</label>
+                        <input type="date" id="birthdate" name="birthdate">
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Telefonszám</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+36 20 123 4567">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label>Nem</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="gender" value="ferfi" checked> Férfi</label>
+                            <label><input type="radio" name="gender" value="no"> Nő</label>
+                            <label><input type="radio" name="gender" value="nem_adom_meg"> Nem szeretném megadni</label>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="location">Lakóhely</label>
+                        <select id="location" name="location">
+                            <option value="">-- Válassz --</option>
+                            <option value="Budapest">Budapest</option>
+                            <option value="Debrecen">Debrecen</option>
+                            <option value="Szeged">Szeged</option>
+                            <option value="Miskolc">Miskolc</option>
+                            <option value="Pécs">Pécs</option>
+                            <option value="Győr">Győr</option>
+                            <option value="Egyéb">Egyéb</option>
+                        </select>
+                    </div>
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+                <legend><i class="fa-solid fa-truck"></i> Szállítási adatok</legend>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="zipcode">Irányítószám</label>
+                        <input type="text" id="zipcode" name="zipcode" placeholder="Pl. 1234">
+                    </div>
+
+                    <div class="field">
+                        <label for="city">Település</label>
+                        <input type="text" id="city" name="city" placeholder="Pl. Budapest">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="street">Utca</label>
+                        <input type="text" id="street" name="street" placeholder="Pl. Kossuth Lajos utca">
+                    </div>
+
+                    <div class="field">
+                        <label for="house_number">Házszám</label>
+                        <input type="text" id="house_number" name="house_number" placeholder="Pl. 12.">
+                    </div>
+                </div>
+
+            </fieldset>
+
+            <fieldset>
+                <legend><i class="fa-solid fa-file-lines"></i> Egyéb beállítások</legend>
+
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="newsletter"> Szeretnék hírlevelet kapni az akciókról és újdonságokról.</label>
+                    <label><input type="checkbox" name="terms" required> Elfogadom az <a href="#">Általános Szerződési Feltételeket</a> (ÁSZF). *</label>
+                </div>
+
+                <div class="field full-width">
+                    <label for="comment">Megjegyzés</label>
+                    <textarea id="comment" name="comment" maxlength="300" placeholder="Ide írhatod a megjegyzésedet (maximum 300 karakter) ..."></textarea>
+                </div>
+
+            </fieldset>
+
+            <div class="buttons">
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-user-plus"></i> Regisztráció
+                </button>
+                <button type="reset" class="btn-secondary">
+                    <i class="fa-solid fa-rotate-left"></i> Űrlap törlése
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
