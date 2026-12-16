@@ -1,0 +1,767 @@
+/* =========================================
+   1. ALAP BEÁLLÍTÁSOK
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-image: url("háttérflex.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main {
+    flex: 1;
+    padding: 40px 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   2. FEJLÉC ÉS NAVIGÁCIÓ
+   ========================================= */
+header {
+    background-color: #1e293b;
+    border-bottom: 2px solid #334155;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.logo-box {
+    background-color: #FF6347;
+    color: #000;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+.logo h2 span {
+    color: #FF6347;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background-color: #334155;
+    color: #FF6347;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-btn {
+    background-color: #334155;
+    color: #FF6347;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+}
+
+#cart-count {
+    background-color: #FF6347;
+    color: #000;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+    margin-left: 5px;
+}
+
+/* =========================================
+   3. KÖZÖS GOMBOK, CÍMEK ÉS KÁRTYÁK
+   ========================================= */
+.btn-primary {
+    background-color: #FF6347;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: #334155;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #475569;
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.section-title h2 span {
+    color: #ff4d4d;
+}
+
+.section-title .subtitle {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+}
+
+.card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+}
+
+.card.highlighted {
+    border: 2px solid #FF6347;
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #FF6347;
+    color: #000;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+/* =========================================
+   4. KEZDŐLAP (HERO, STATISZTIKA, BÉRLETEK)
+   ========================================= */
+.hero {
+    text-align: center;
+    padding: 50px 0;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #FF6347;
+}
+
+.hero p {
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.stat-card h3 {
+    color: #FF6347;
+    font-size: 28px;
+}
+
+.passes-grid,
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FF6347;
+    margin: 15px 0;
+}
+
+.card ul {
+    list-style: none;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.card ul li {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+.card ul li i {
+    color: #FF6347;
+    margin-right: 8px;
+}
+
+/* =========================================
+   5. WEBSHOP
+   ========================================= */
+.locked-box {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.locked-box h2 {
+    margin-bottom: 10px;
+}
+
+.locked-box p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.icon-big {
+    font-size: 48px;
+    color: #eab308;
+    margin-bottom: 15px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.product-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: #FF6347;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.product-img-wrapper {
+    width: 100%;
+    height: 210px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.product-img-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.06);
+}
+
+.product-info {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    color: #f8fafc;
+}
+
+.product-category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.product-info h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.product-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #FF6347;
+    margin-top: auto;
+    margin-bottom: 14px;
+}
+
+.btn-cart {
+    width: 100%;
+    padding: 11px 14px;
+    background-color: #FF6347;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-cart:hover {
+    background-color: #ff7a61;
+}
+
+.btn-cart {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #ff4d4d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.btn-cart:hover {
+    background-color: #e03e3e;
+}
+
+/* =========================================
+   6. GALÉRIA
+   ========================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.gallery-item {
+    position: relative;
+    height: 230px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    background-color: #1e293b;
+    cursor: pointer;
+    min-width: 0;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    border-color: #FF6347;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(15, 23, 42, 0.92) 0%,
+        rgba(15, 23, 42, 0.35) 55%,
+        transparent 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+    color: #f8fafc;
+}
+
+.gallery-overlay h3 {
+    margin-bottom: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.gallery-overlay p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: #cbd5e1;
+}
+
+/* =========================================
+   7. SZEMÉLYI EDZŐK
+   ========================================= */
+.trainer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+}
+
+.trainer-card {
+    background-color: #1e1e1e;
+    border: 1px solid #2e2e2e;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trainer-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff4d4d;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.trainer-img-wrapper {
+    width: 100%;
+    height: 260px;
+    background-color: #151515;
+    overflow: hidden;
+}
+
+.trainer-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.trainer-card:hover .trainer-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.trainer-info {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    color: #ffffff;
+}
+
+.trainer-role {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ff4d4d;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.trainer-info h3 {
+    margin: 0 0 0.6rem 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.trainer-bio {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #cccccc;
+}
+
+/* =========================================
+   8. MODALOK (BEJELENTKEZÉS, REGISZTRÁCIÓ, KOSÁR)
+   ========================================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+}
+
+.modal-content {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 28px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    max-height: 92vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.register-modal-content {
+    max-width: 490px;
+}
+
+.modal-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+}
+
+.modal-content h3 span {
+    color: #FF6347;
+}
+
+.modal-subtitle {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 26px;
+    line-height: 1;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close-btn:hover {
+    color: #FF6347;
+    transform: scale(1.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #334155;
+    background-color: #0f172a;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #FF6347;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    margin-top: 3px;
+    accent-color: #FF6347;
+}
+
+.field-error {
+    color: #ff6b6b;
+    font-size: 0.8rem;
+    min-height: 16px;
+    display: block;
+    margin-top: 4px;
+}
+
+.input-invalid {
+    border-color: #ff6b6b !important;
+}
+
+.auth-message {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    text-align: center;
+    min-height: 18px;
+}
+
+.auth-message.error {
+    color: #ff6b6b;
+}
+
+.auth-message.success {
+    color: #4ade80;
+}
+
+/* KOSÁR ELEMEK */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #334155;
+}
+
+.cart-footer {
+    margin-top: 20px;
+}
+
+/* =========================================
+   9. LÁBLÉC ÉS RESZPONZÍV NÉZET
+   ========================================= */
+footer {
+    background-color: #1e293b;
+    border-top: 1px solid #334155;
+    padding: 14px 0;
+    text-align: left;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .nav-btn {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+}

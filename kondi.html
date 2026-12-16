@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex GYM - Terem & Webshop</title>
+    <link rel="stylesheet" href="kondi.css">
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo" onclick="showTab('home')">
+                <span class="logo-box">F</span>
+                <h2>Flex<span>GYM</span></h2>
+            </div>
+
+            <nav>
+                <button onclick="showTab('home')" class="nav-btn active" id="btn-home">Kezdőlap</button>
+                <button onclick="showTab('webshop')" class="nav-btn" id="btn-webshop">Webshop</button>
+                <button onclick="showTab('gallery')" class="nav-btn" id="btn-gallery">Galéria</button>
+                <button onclick="showTab('contact')" class="nav-btn" id="btn-contact">Kapcsolat</button>
+                <button onclick="showTab('trainer')" class="nav-btn" id="btn-trainer">Személyi edzők</button>
+                <button type="button" class="nav-btn" onclick="openRegisterModal()">Regisztráció</button>
+            </nav>
+
+            <div class="user-actions">
+                <button class="cart-btn" onclick="openCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </button>
+                <div id="login-container">
+                    <button class="btn-primary" onclick="openLoginModal()">Bejelentkezés</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. KEZDŐLAP -->
+        <section id="tab-home" class="tab-content">
+            <div class="hero">
+                <h1>Döntsd meg a <br><span>saját korlátaid</span></h1>
+                <p>Csúcskategóriás gépek.</p>
+                <p>Digitális beléptetés kóddal.</p>
+                <p>Saját márkás termékek a Webshopban</p>
+
+                <div class="hero-buttons">
+                    <button class="btn-secondary" onclick="showTab('gallery')">Galéria megtekintése</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card"><h3>1500 m²</h3><p>Edzőterület</p></div>
+                <div class="stat-card"><h3>10+</h3><p>Személyi Edző</p></div>
+                <div class="stat-card"><h3>0-24</h3><p>Belépés</p></div>
+            </div>
+
+            <div class="hero">
+                <h1>Válassz <span>Bérletet</span></h1>
+                <p>Vásárold meg bérleted online néhány kattintással!</p>
+            </div>
+
+            <div class="passes-grid">
+                <div class="card">
+                    <h3>Napijegy</h3>
+                    <p class="price">2 990 Ft</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Egyszeri belépés</li>
+                        <li><i class="fa-solid fa-check"></i> Teljes géppark</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="addToCart('Napijegy', 2990)">Megveszem</button>
+                </div>
+
+                <div class="card highlighted">
+                    <span class="badge">Legnépszerűbb</span>
+                    <h3>Havi Bérlet</h3>
+                    <p class="price">16 990 Ft</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Korlátlan belépés 30 napig</li>
+                        <li><i class="fa-solid fa-check"></i> Szauna használat</li>
+                    </ul>
+                    <button class="btn-primary" onclick="addToCart('Havi Bérlet', 16990)">Megveszem</button>
+                </div>
+
+                <div class="card">
+                    <h3>Éves VIP Bérlet</h3>
+                    <p class="price">159 900 Ft</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Korlátlan belépés 365 napig</li>
+                        <li><i class="fa-solid fa-check"></i> 2 db Személyi edzés ajándékba</li>
+                    </ul>
+                    <button class="btn-secondary" onclick="addToCart('Éves VIP Bérlet', 159900)">Megveszem</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. WEBSHOP -->
+        <section id="tab-webshop" class="tab-content hidden">
+            <div id="webshop-locked" class="locked-box">
+                <i class="fa-solid fa-lock icon-big"></i>
+                <h2>Zártkörű Tagi Webshop</h2>
+                <p>A vásárláshoz és a tagi kedvezményekhez be kell jelentkezned!</p>
+                <button class="btn-primary" onclick="openLoginModal()">Bejelentkezés</button>
+            </div>
+
+            <div id="webshop-content" class="hidden">
+                <div class="section-title">
+                    <h2>FlexGYM <span>Store</span></h2>
+                    <p class="subtitle">Prémium táplálékkiegészítők és kiegészítők klubtagoknak</p>
+                </div>
+
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="feherje1kg.jfif" alt="Whey Protein 1kg">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Fehérje</span>
+                            <h3>Whey Protein 1kg</h3>
+                            <p class="product-price">9 990 Ft</p>
+                            <button class="btn-cart" onclick="addToCart('Whey Protein 1kg', 9990)">
+                                <i class="fa-solid fa-cart-shopping"></i> Kosárba
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="feherjefelkilo.jfif" alt="Whey Protein 0,5kg">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Fehérje</span>
+                            <h3>Whey Protein 0,5kg</h3>
+                            <p class="product-price">5 490 Ft</p>
+                            <button class="btn-cart" onclick="addToCart('Whey Protein 0,5kg', 5490)">
+                                <i class="fa-solid fa-cart-shopping"></i> Kosárba
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="kreatin.jfif" alt="Kreatin Monohydrate 0,5kg">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Teljesítményfokozó</span>
+                            <h3>Kreatin Monohydrate 0,5kg</h3>
+                            <p class="product-price">6 290 Ft</p>
+                            <button class="btn-cart" onclick="addToCart('Kreatin Monohydrate 0,5kg', 6290)">
+                                <i class="fa-solid fa-cart-shopping"></i> Kosárba
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="preworkout.jfif" alt="Preworkout 350g">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Edzés előtti</span>
+                            <h3>Preworkout 350g</h3>
+                            <p class="product-price">7 890 Ft</p>
+                            <button class="btn-cart" onclick="addToCart('Preworkout 350g', 7890)">
+                                <i class="fa-solid fa-cart-shopping"></i> Kosárba
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="vitamin.jfif" alt="Vitamin Complex 120g">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Egészség</span>
+                            <h3>Vitamin Complex 120g</h3>
+                            <p class="product-price">4 190 Ft</p>
+                            <button class="btn-cart" onclick="addToCart('Vitamin Complex 120g', 4190)">
+                                <i class="fa-solid fa-cart-shopping"></i> Kosárba
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <img src="shaker.jfif" alt="FlexGYM Shaker">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Kiegészítő</span>
+                            <h3>FlexGYM Shaker</h3>
+                            <p class="product-price">2 490 Ft</p>
+                            <button class="btn-cart" onclick="addToCart('FlexGYM Shaker', 2490)">
+                                <i class="fa-solid fa-cart-shopping"></i> Kosárba
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GALÉRIA -->
+        <section id="tab-gallery" class="tab-content hidden">
+            <div class="section-title">
+                <h2>FlexGYM <span>Galéria</span></h2>
+                <p class="subtitle">Nézz körül modern, klimatizált edzőtermünkben</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="epulet.jfif" alt="FlexGYM Épület">
+                    <div class="gallery-overlay">
+                        <h3>Az épület</h3>
+                        <p>Könnyű megközelíthetőség és ingyenes parkolás</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="varoterem.jfif" alt="Recepció és váróterem">
+                    <div class="gallery-overlay">
+                        <h3>Recepció & Váróterem</h3>
+                        <p>Fehérjebár és kényelmes pihenőzóna</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="kardiozona.jfif" alt="Kardió zóna">
+                    <div class="gallery-overlay">
+                        <h3>Kardió zóna</h3>
+                        <p>Modern futópadok, lépcsőző- és evezőgépek</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="nagyterem.jfif" alt="Nagyterem és súlyzós részleg">
+                    <div class="gallery-overlay">
+                        <h3>Súlyzós nagyterem</h3>
+                        <p>Professzionális géppark és szabadsúlyos részleg</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="ferfioltozo.jfif" alt="Férfi öltöző">
+                    <div class="gallery-overlay">
+                        <h3>Férfi öltöző</h3>
+                        <p>Tágas zárható szekrények és zuhanyzók</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="noioltozo.jfif" alt="Női öltöző">
+                    <div class="gallery-overlay">
+                        <h3>Női öltöző</h3>
+                        <p>Tiszta, modern környezet és hajszárító sarok</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="noiszauna.jfif" alt="Női szauna">
+                    <div class="gallery-overlay">
+                        <h3>Női szauna</h3>
+                        <p>Hagyományos finn szauna állítható hőfokkal, kizárólag a hölgyeknek</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="ferfiszauna.jpg" alt="Férfi szauna">
+                    <div class="gallery-overlay">
+                        <h3>Férfi szauna</h3>
+                        <p>Hagyományos finn szauna állítható hőfokkal, kizárólag a férfiaknak</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="shakegep.avif" alt="Shake automata">
+                    <div class="gallery-overlay">
+                        <h3>Shake automata</h3>
+                        <p>Finom fehérje shake edzés után mindig rendelkezésre áll, kedvező árakon</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KAPCSOLAT -->
+        <section id="tab-contact" class="tab-content hidden">
+            <div class="section-title">
+                <h2>Elérhetőségeink <span>& Nyitvatartás</span></h2>
+            </div>
+            <div class="contact-grid">
+                <div class="card">
+                    <h3>Cím</h3>
+                    <p>1051 Budapest, Fitness Sugárút 42.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Nyitvatartás</h3>
+                    <p>Hétfő - Vasárnap: 0-24h</p>
+                </div>
+
+                <div class="card">
+                    <h3>Kapcsolat</h3>
+                    <p>info@flexgym.hu<br>+36 20 237 1257</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SZEMÉLYI EDZŐK -->
+        <section id="tab-trainer" class="tab-content hidden">
+            <div class="section-title">
+                <h2>Személyi <span>edzőink</span></h2>
+                <p class="subtitle">Tapasztalt szakemberek és motiváló edzők a céljaidhoz</p>
+            </div>
+
+            <div class="trainer-grid">
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="chris.png" alt="Christian Gaiera">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">Testépítés & erőnlét</span>
+                        <h3>Christian Gaiera</h3>
+                        <p class="trainer-bio">
+                            Ismertebb nevén Chris Tren, az ikertestvérével évek óta űzi a testépítést, és szívesen segít a következetes felépítkezésben.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="cbum.png" alt="Chris Bumstead">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">Classic Physique mentor</span>
+                        <h3>Chris Bumstead</h3>
+                        <p class="trainer-bio">
+                            Hatszoros Mr. Olympia győztes; a versenyszínpadtól visszavonulva is aktívan átadja tapasztalatait a fejlődni vágyóknak.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="kondiscsaj.png" alt="Varga Lili">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">Női edzés & formálás</span>
+                        <h3>Varga Lili</h3>
+                        <p class="trainer-bio">
+                            Fő célja, hogy magabiztos, fenntartható edzésmunkával segítse a nőket a testépítésben és saját céljaik elérésében.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="davidlaid.png" alt="David Laid">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">Erőfejlesztés & motiváció</span>
+                        <h3>David Laid</h3>
+                        <p class="trainer-bio">
+                            Fiatalok ezreit motiválja kitartó munkájával, alapgyakorlatokra épülő szemléletével és gyakorlatias tanácsaival.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="kokszkarcsi.png" alt="Kovács Károly">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">14+ év tapasztalat</span>
+                        <h3>Kovács Károly</h3>
+                        <p class="trainer-bio">
+                            Becenevén Koksz Karcsi már több mint 14 éve van a pályán, és rutinjával támogatja a fejlődésre elszánt tagokat.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="sara.jfif" alt="Sara Saffari">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">Női "gymfluencer"</span>
+                        <h3>Sara Saffari</h3>
+                        <p class="trainer-bio">
+                            Sok nő számára tette vonzóvá ezt a sportot kimagasló teljesítményével.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="larrywheels.jfif" alt="Larry Wheels">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">Abszolút erő</span>
+                        <h3>Larry Wheels</h3>
+                        <p class="trainer-bio">
+                            Nemcsak az izmai miatt lett ismert, hanem a hatalmas súlyok miatt is, amiket megmozgat.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="samsulek.jpg" alt="Sam Sulek">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">Fiatal tehetség</span>
+                        <h3>Sam Sulek</h3>
+                        <p class="trainer-bio">
+                            Sam nagyon sok tinédzsert indított el az útján, és a karrierje még mindig felfelé ível.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-img-wrapper">
+                        <img src="Jeff%20Nippard.jpg" alt="Jeff Nippard">
+                    </div>
+                    <div class="trainer-info">
+                        <span class="trainer-role">Edzés és tudomány</span>
+                        <h3>Jeff Nippard</h3>
+                        <p class="trainer-bio">
+                            Jeff az edzést a tudománnyal párosítja, kutatások és kísérletek alapján edz — ő a legismertebb "science based" edzőnk.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bejelentkezés Modal -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <h3>Bejelentkezés</h3>
+            <p class="modal-subtitle">Lépj be a tagi fiókodba</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Név:</label>
+                    <input type="text" id="user-name-input" required placeholder="Koksz Karcsi">
+                </div>
+                <div class="form-group">
+                    <label>E-mail:</label>
+                    <input type="email" required placeholder="teszt@gmail.com">
+                </div>
+                <button type="submit" class="btn-primary full-width">Belépés</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Regisztráció Modal -->
+    <div id="register-modal" class="modal hidden">
+        <div class="modal-content register-modal-content">
+            <span class="close-btn" onclick="closeRegisterModal()" aria-label="Bezárás">&times;</span>
+            <h3>Tagi <span>Regisztráció</span></h3>
+            <p class="modal-subtitle">Hozz létre fiókot a webshophoz és a tagi kedvezményekhez</p>
+
+            <form id="register-form" onsubmit="handleRegister(event)" novalidate>
+                <div class="form-group">
+                    <label for="reg-name">Teljes név:</label>
+                    <input type="text" id="reg-name" required placeholder="Pl. Kiss Péter">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-email">E-mail cím:</label>
+                    <input type="email" id="reg-email" required placeholder="peter@pelda.hu">
+                    <small id="email-error" class="field-error"></small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-password">Jelszó:</label>
+                        <input type="password" id="reg-password" minlength="6" required placeholder="Legalább 6 karakter">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-password2">Jelszó megerősítése:</label>
+                        <input type="password" id="reg-password2" minlength="6" required placeholder="Jelszó újra">
+                        <small id="password-error" class="field-error"></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-pass">Preferált bérlettípus:</label>
+                    <select id="reg-pass">
+                        <option value="havi">Havi tagi bérlet</option>
+                        <option value="diak">Diák / Kedvezményes bérlet</option>
+                        <option value="alkalmi">Napijegy / Alkalmi</option>
+                    </select>
+                </div>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="reg-terms" required>
+                    <span>Elfogadom a házirendet és az adatkezelési tájékoztatót.</span>
+                </label>
+
+                <button type="submit" class="btn-primary full-width">Regisztráció véglegesítése</button>
+                <p id="reg-message" class="auth-message" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Kosár Modal -->
+    <div id="cart-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCart()">&times;</span>
+            <h3>Kosár tartalma</h3>
+            <div id="cart-items" class="cart-items">
+                <p>A kosár üres.</p>
+            </div>
+            <div class="cart-footer">
+                <p>Végösszeg: <strong id="cart-total">0 Ft</strong></p>
+                <button class="btn-primary full-width" onclick="checkout()">Rendelés leadása</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LÁBLÉC -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 FlexGYM</p>
+        </div>
+    </footer>
+
+    <script src="kondi.js"></script>
+</body>
+</html>
